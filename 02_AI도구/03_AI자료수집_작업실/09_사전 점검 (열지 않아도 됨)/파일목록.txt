@@ -1,0 +1,119 @@
+.claude/settings.json
+.claude/skills/web-crawler/references/antibot-strategies.md
+.claude/skills/web-crawler/references/crawl-operations.md
+.claude/skills/web-crawler/references/fetcher-patterns.md
+.claude/skills/web-crawler/references/output-layout.md
+.claude/skills/web-crawler/references/troubleshooting.md
+.claude/skills/web-crawler/SKILL.md
+.claude/skills/work-log/SKILL.md
+00_사전 점검.bat
+09_사전 점검 (열지 않아도 됨)/Install-Tools.cmd
+09_사전 점검 (열지 않아도 됨)/Install-Tools.ps1
+09_사전 점검 (열지 않아도 됨)/python/_asyncio.pyd
+09_사전 점검 (열지 않아도 됨)/python/_bz2.pyd
+09_사전 점검 (열지 않아도 됨)/python/_ctypes.pyd
+09_사전 점검 (열지 않아도 됨)/python/_decimal.pyd
+09_사전 점검 (열지 않아도 됨)/python/_elementtree.pyd
+09_사전 점검 (열지 않아도 됨)/python/_hashlib.pyd
+09_사전 점검 (열지 않아도 됨)/python/_lzma.pyd
+09_사전 점검 (열지 않아도 됨)/python/_multiprocessing.pyd
+09_사전 점검 (열지 않아도 됨)/python/_overlapped.pyd
+09_사전 점검 (열지 않아도 됨)/python/_queue.pyd
+09_사전 점검 (열지 않아도 됨)/python/_socket.pyd
+09_사전 점검 (열지 않아도 됨)/python/_sqlite3.pyd
+09_사전 점검 (열지 않아도 됨)/python/_ssl.pyd
+09_사전 점검 (열지 않아도 됨)/python/_uuid.pyd
+09_사전 점검 (열지 않아도 됨)/python/_wmi.pyd
+09_사전 점검 (열지 않아도 됨)/python/_zoneinfo.pyd
+09_사전 점검 (열지 않아도 됨)/python/libcrypto-3.dll
+09_사전 점검 (열지 않아도 됨)/python/libffi-8.dll
+09_사전 점검 (열지 않아도 됨)/python/libssl-3.dll
+09_사전 점검 (열지 않아도 됨)/python/LICENSE.txt
+09_사전 점검 (열지 않아도 됨)/python/pyexpat.pyd
+09_사전 점검 (열지 않아도 됨)/python/python.cat
+09_사전 점검 (열지 않아도 됨)/python/python.exe
+09_사전 점검 (열지 않아도 됨)/python/python3.dll
+09_사전 점검 (열지 않아도 됨)/python/python313._pth
+09_사전 점검 (열지 않아도 됨)/python/python313.dll
+09_사전 점검 (열지 않아도 됨)/python/python313.zip
+09_사전 점검 (열지 않아도 됨)/python/pythonw.exe
+09_사전 점검 (열지 않아도 됨)/python/select.pyd
+09_사전 점검 (열지 않아도 됨)/python/sqlite3.dll
+09_사전 점검 (열지 않아도 됨)/python/unicodedata.pyd
+09_사전 점검 (열지 않아도 됨)/python/vcruntime140.dll
+09_사전 점검 (열지 않아도 됨)/python/vcruntime140_1.dll
+09_사전 점검 (열지 않아도 됨)/python/winsound.pyd
+09_사전 점검 (열지 않아도 됨)/python/zlib1.dll
+09_사전 점검 (열지 않아도 됨)/Ready-Check.ps1
+09_사전 점검 (열지 않아도 됨)/공통점검.py
+09_사전 점검 (열지 않아도 됨)/점검.py
+09_사전 점검 (열지 않아도 됨)/준비점검_설정.json
+CLAUDE.md
+web-collecter/.gitignore
+web-collecter/ACCEPTABLE_USE.md
+web-collecter/AGENTS.md
+web-collecter/CLAUDE.md
+web-collecter/fingerprints/books_toscrape_com/profile.json
+web-collecter/LICENSE
+web-collecter/README.md
+web-collecter/requirements.txt
+web-collecter/scheduled/allowlist.json
+web-collecter/scheduled/quotes_toscrape_com/crawl_script.py
+web-collecter/scheduled/README.md
+web-collecter/scheduled/run_job.py
+web-collecter/scripts/bootstrap.py
+web-collecter/scripts/chrome_cdp.py
+web-collecter/scripts/domain_profile.py
+web-collecter/scripts/env_auth.py
+web-collecter/scripts/export_excel.py
+web-collecter/scripts/load_ledger.py
+web-collecter/scripts/preflight.py
+web-collecter/scripts/profile_policy.py
+web-collecter/scripts/progress.py
+web-collecter/scripts/scrapling_reference.md
+web-collecter/scripts/setup.ps1
+web-collecter/scripts/sync_domain_list.py
+web-collecter/scripts/utils.py
+web-collecter/수집된자료/브리핑_지표목록.xlsx
+web-collecter/수집된자료/수집DB.db
+web-collecter/수집된자료/지표_지침.md
+web-collecter/크롤링실습_조달청화면/01_화면자료/btn_top_a3d1c3.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/close_697999.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/home_e2b011.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/logo_a5391a.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/more1_7f7b51.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/more2_b43759.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/mvis01_bb2051.jpg
+web-collecter/크롤링실습_조달청화면/01_화면자료/sub_01_22edcb.jpg
+web-collecter/크롤링실습_조달청화면/01_화면자료/sub_home_7634d4.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/조달청_LME_국제가격.css
+web-collecter/크롤링실습_조달청화면/01_화면자료/조달청_LME_국제가격_차트1.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/조달청_LME_국제가격_차트2.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/조달청_LME_국제가격_차트3.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/조달청_LME_국제가격_차트4.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/조달청_LME_국제가격_차트5.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/조달청_LME_국제가격_차트6.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/조달청_LME_국제가격_차트7.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/조달청_LME_국제가격_차트8.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/조달청_비축물자_방출가격.css
+web-collecter/크롤링실습_조달청화면/01_화면자료/조달청_비축물자_방출가격_차트1.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/조달청_비축물자_방출가격_차트2.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/조달청_비축물자_방출가격_차트3.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/조달청_비축물자_방출가격_차트4.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/조달청_비축물자_방출가격_차트5.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/조달청_비축물자_방출가격_차트6.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/조달청_비축물자_방출가격_차트7.png
+web-collecter/크롤링실습_조달청화면/01_화면자료/조달청_비축물자_방출가격_차트8.png
+web-collecter/크롤링실습_조달청화면/조달청_LME_국제가격.html
+web-collecter/크롤링실습_조달청화면/조달청_비축물자_방출가격.html
+브리핑/README.md
+브리핑/대시보드_틀.html
+브리핑/주간대시보드_예시_20261002.html
+수집출처_목록.html
+수집출처_목록.md
+시작하기.md
+작업기록/2026-10-18_작업실받음.md
+작업기록/2026-11-23_작업실받음.md
+작업기록/README.md
+작업기록/프롬프트_모음.md
+직무별_수집출처.md

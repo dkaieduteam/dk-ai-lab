@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주간 경영환경 브리핑</title>
+<!--
+  대시보드 틀 — 화면 코드는 고치지 않는다.
+  새 주간 대시보드는 이 파일을 복사해 아래 <script id="briefing-data"> 안의 JSON 만 바꿔
+  브리핑/주간대시보드_YYYYMMDD.html 로 저장한다.
+
+  JSON 형식
+  {
+   "기준주": "YYYY-MM-DD",            끝난 주의 금요일 중 가장 최근(금요일 당일은 아직 안 끝난 주). 주간 지표는 기준주보다 뒤 날짜 값을 쓰지 않는다. 비철·기사는 가장 최근 것
+   "만든날": "YYYY-MM-DD",
+   "요약": ["문장", ...],             3~5줄. 표에 있는 숫자와 그 숫자로 계산한 방향·폭만 쓴다. 해석·전망은 쓰지 않는다
+                                      예) "원/달러 환율 1,359.6원, 전주 대비 0.4원(0.03%) 하락"
+                                          "국고채 3년 3.937%, 전주 대비 0.069%p(1.72%) 하락"
+                                          "두바이유 108.79달러, 전주 대비 4.50달러(3.97%) 하락"
+   "지표": [{"이름": "원/달러 환율", "단위": "원", "이번주": 1359.6, "지난주": 1360, "변동": -0.4, "변동률": -0.0294,
+            "추이": [["YYYY-MM-DD", 값], ...최근 52주], "출처": "보는 곳", "관측시각": "수집 DB 관측시각 또는 null"}],
+            관측시각 = 이 PC의 수집 DB에 값이 들어간 시각(출처가 발표한 시각이 아니다). 화면은 출처 줄마다 그 출처 지표의 가장 늦은 관측시각을 붙인다
+            이름 = 브리핑_지표목록.xlsx 「주간값」 열 이름 (원/달러 환율 · 국고채 3년 · 두바이유 · 브렌트유 · WTI)
+   "비철": [{"이름": "방출가 알루미늄(서구산)", "단위": "원/톤", "값": 0, "지난주": null, "기준일": "YYYY-MM-DD"}],
+   "기사": [{"날짜": "YYYY-MM-DD", "매체": "", "제목": "", "링크": ""}],  최근 5건
+   "의견": ""                          담당자 의견. 사람이 불러 준 문장만 넣는다. AI가 짓지 않는다
+  }
+  값이 없으면 null, 목록이 없으면 [] 로 둔다. 화면이 「값 없음 · 쌓는 중」으로 그린다.
+-->
+<style>
+:root{
+  --primary:#002452; --primary-deep:#00224A; --navy-2:#4D6686; --navy-3:#99A7BA;
+  --red:#C51F2A; --red-text:#C50B2F; --up:#C50B2F; --down:#1F4E9E;
+  --fg:#111111; --lead:#555555; --body:#666666; --muted:#6B6B6B; --faint:#737373;
+  --surface:#F5F5F5; --surface-2:#F7F7F7; --border:#DDDDDD; --border-soft:#E8E8E8; --bg:#FFFFFF;
+  --font:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--body);font:400 15px/1.7 var(--font);letter-spacing:-0.02em}
+::selection{background:var(--primary);color:#fff}
+a{color:var(--primary);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--red-text)}
+a:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.num{font-variant-numeric:tabular-nums;letter-spacing:0}
+
+/* 머리 */
+.top{background:var(--primary);color:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;padding-top:36px;padding-bottom:32px}
+.top h1{margin:0;font-size:34px;line-height:1.3;font-weight:700;letter-spacing:-0.04em;color:#fff}
+.top .sub{margin:6px 0 0;color:#C9D3E0;font-size:15px}
+.meta{display:flex;gap:28px;margin:0}
+.meta div{display:flex;flex-direction:column}
+.meta dt{font-size:12px;color:#AFC0D6}
+.meta dd{margin:0;font-size:20px;font-weight:700;color:#fff}
+.stamp{height:4px;background:var(--red)}
+
+section{padding:36px 0 0}
+h2{margin:0 0 14px;font-size:19px;line-height:1.4;font-weight:700;color:var(--fg);letter-spacing:-0.04em}
+h2 small{margin-left:10px;font-size:13px;font-weight:400;color:var(--muted);letter-spacing:-0.02em}
+
+/* 요약 · 의견 */
+.brief{display:grid;grid-template-columns:3fr 2fr;gap:24px}
+.box{border:1px solid var(--border);border-radius:16px;padding:22px 26px}
+.box h2{margin:0 0 10px;font-size:15px;line-height:1.5;font-weight:700;color:var(--fg)}
+.facts{margin:0;padding:0;list-style:none}
+.facts li{position:relative;padding:5px 0 5px 16px;color:var(--fg);font-size:15px}
+.facts li::before{content:"";position:absolute;left:2px;top:15px;width:5px;height:5px;border-radius:50%;background:var(--primary)}
+.memo{border-style:dashed;background:var(--surface-2);display:flex;flex-direction:column}
+.memo p{margin:0;color:var(--faint);font-size:14px}
+.memo p.said{color:var(--fg);font-size:15px;white-space:pre-line}
+.alert{margin-top:24px;padding:14px 18px;border-radius:12px;background:#FAECEE;color:var(--red-text);font-weight:700;font-size:14px}
+.memo .lines{flex:1;min-height:90px;margin-top:12px;background:repeating-linear-gradient(to bottom,transparent 0 31px,var(--border-soft) 31px 32px)}
+
+/* 지표 표 */
+table{width:100%;border-collapse:collapse}
+.ind th{font-size:12.5px;font-weight:500;color:var(--muted);text-align:right;padding:0 14px 10px;border-bottom:2px solid var(--fg);white-space:nowrap}
+.ind th:first-child,.ind td:first-child{text-align:left;padding-left:0}
+.ind td{padding:14px;border-bottom:1px solid var(--border);text-align:right;color:var(--fg);font-size:15px;vertical-align:middle}
+.ind td.name{font-weight:700;font-size:16px}
+.ind td.name span{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.ind td.now{font-size:19px;font-weight:700}
+.ind td.prev{color:var(--body)}
+.ind td.spark{width:180px;padding-right:0}
+.chg{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.chg svg{width:9px;height:9px}
+.up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--muted)}
+.empty{color:var(--faint);font-size:13px;font-weight:400}
+.pending{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--surface);color:var(--muted);font-size:12.5px;font-weight:500;white-space:nowrap}
+
+/* 추이 그래프 */
+.charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.chart{border:1px solid var(--border);border-radius:16px;padding:18px 18px 10px;position:relative}
+.chart h3{margin:0;font-size:15px;font-weight:700;color:var(--fg)}
+.chart .unit{font-size:12px;color:var(--muted)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 0;padding:0;list-style:none;font-size:12px;color:var(--body)}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.chart svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
+.chart .tip{position:absolute;pointer-events:none;background:var(--fg);color:#fff;font-size:12px;line-height:1.5;padding:6px 9px;border-radius:8px;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .15s ease-out,transform .2s cubic-bezier(.16,1,.3,1)}
+.chart .tip.on{opacity:1;transform:none}
+.axis{font-size:10.5px;fill:var(--muted);font-family:var(--font)}
+.grid{stroke:var(--border-soft);stroke-width:1}
+
+/* 비철 · 기사 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.metal th{font-size:12.5px;font-weight:500;color:var(--muted);text-align:right;padding:0 10px 8px;border-bottom:2px solid var(--fg)}
+.metal th:first-child,.metal td:first-child{text-align:left;padding-left:0}
+.metal td{padding:10px;border-bottom:1px solid var(--border);text-align:right;color:var(--fg);font-size:14px}
+.news{margin:0;padding:0;list-style:none;border-top:2px solid var(--fg)}
+.news li{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:11px 0;border-bottom:1px solid var(--border)}
+.news .when{font-size:12.5px;color:var(--muted);white-space:nowrap;padding-top:2px}
+.news a{color:var(--fg);text-decoration:none;font-size:14.5px;line-height:1.55}
+.news a:hover{color:var(--primary);text-decoration:underline}
+.none{padding:22px 0;border-bottom:1px solid var(--border);color:var(--faint);font-size:14px}
+.none strong{display:block;margin-bottom:2px}
+
+footer{margin-top:44px;border-top:1px solid var(--border);padding:18px 0 40px;color:var(--muted);font-size:12.5px;line-height:1.8}
+footer ul{margin:4px 0 0;padding-left:18px}
+
+@media (max-width:960px){
+  .charts{grid-template-columns:1fr}
+  .brief,.two{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  .top h1{font-size:26px}
+  .ind thead{display:none}
+  .ind tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--border)}
+  .ind td{border:0;padding:0;text-align:left}
+  .ind td.now{text-align:right}
+  .ind td.prev,.ind td.chg-cell,.ind td.rate{font-size:13px}
+  .ind td.spark{grid-column:1/-1;width:auto}
+}
+@media print{
+  body{font-size:12px}
+  .top{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section{break-inside:avoid}
+  .charts{grid-template-columns:repeat(3,1fr)}
+  .tip{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>주간 경영환경 브리핑</h1>
+      <p class="sub">환율 · 금리 · 국제유가 · 비철금속 · 경제 기사</p>
+    </div>
+    <dl class="meta">
+      <div><dt>기준 주</dt><dd class="num" id="m-week">-</dd></div>
+      <div><dt>만든 날</dt><dd class="num" id="m-made">-</dd></div>
+    </dl>
+  </div>
+  <div class="stamp"></div>
+</header>
+
+<main class="wrap">
+  <section>
+    <div class="brief">
+      <div class="box">
+        <h2>이번 주 요약</h2>
+        <ul class="facts" id="summary"></ul>
+      </div>
+      <div class="box memo">
+        <h2>담당자 의견</h2>
+        <p id="memo">담당자가 직접 적습니다.</p>
+        <div class="lines"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>주요 지표<small>그 주 마지막 영업일 값</small></h2>
+    <table class="ind">
+      <thead><tr><th>지표</th><th>이번 주</th><th>지난주</th><th>변동</th><th>변동률</th><th>최근 52주</th></tr></thead>
+      <tbody id="ind-body"></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>추이<small>최근 52주 · 주간</small></h2>
+    <div class="charts" id="charts"></div>
+  </section>
+
+  <section>
+    <div class="two">
+      <div>
+        <h2>비철금속<small>조달청 비축물자 · 조회한 날 값</small></h2>
+        <div id="metal"></div>
+      </div>
+      <div>
+        <h2>경제 기사</h2>
+        <div id="news"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>표의 숫자는 수집 DB에서 꺼낸 값과 그 값으로 계산한 값만 씁니다. 값이 없는 칸은 비워 둡니다. 출처 옆 시각은 이 PC의 수집 DB에 값이 들어간 시각이며, 출처가 값을 발표한 시각이 아닙니다.</div>
+    <ul id="sources"></ul>
+  </footer>
+</main>
+
+<script id="briefing-data" type="application/json">
+{"기준주": null, "만든날": null, "요약": [], "지표": [], "비철": [], "기사": []}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var PENDING = "값 없음 · 쌓는 중";
+  var D;
+  var parseError = null;
+  try { D = JSON.parse(document.getElementById("briefing-data").textContent); }
+  catch (e) { D = {}; parseError = e.message; }
+  if (parseError) {
+    var bn = document.createElement("div"); bn.className = "alert"; bn.setAttribute("role", "alert");
+    bn.textContent = "데이터 칸을 읽지 못했습니다. 아래 화면은 비어 있는 것이 아니라 읽지 못한 것입니다. (" + parseError + ")";
+    document.querySelector("main").insertBefore(bn, document.querySelector("main").firstChild);
+  }
+  D.요약 = D.요약 || []; D.지표 = D.지표 || []; D.비철 = D.비철 || []; D.기사 = D.기사 || [];
+
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text){
+    var n = document.createElement(tag);
+    for (var k in attrs || {}) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function svg(tag, attrs){
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs || {}) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+  function isNum(v){ return typeof v === "number" && isFinite(v); }
+  function digits(unit){ return unit === "연%" ? 3 : (unit === "USD/bbl" || unit === "USD/톤" ? 2 : 1); }
+  function fmt(v, unit, d){
+    if (!isNum(v)) return null;
+    var n = d != null ? d : digits(unit);
+    return v.toLocaleString("ko-KR", {minimumFractionDigits:n, maximumFractionDigits:n});
+  }
+  function pendingTag(){ return el("span", {"class":"pending"}, PENDING); }
+  function dir(v){ return !isNum(v) ? "" : (v > 0 ? "up" : (v < 0 ? "down" : "flat")); }
+  function arrow(v){
+    var s = svg("svg", {viewBox:"0 0 10 10", "aria-hidden":"true"});
+    if (v > 0) s.appendChild(svg("path", {d:"M5 1 9.5 9h-9z", fill:"currentColor"}));
+    else if (v < 0) s.appendChild(svg("path", {d:"M5 9 .5 1h9z", fill:"currentColor"}));
+    else s.appendChild(svg("rect", {x:"1", y:"4", width:"8", height:"2", fill:"currentColor"}));
+    return s;
+  }
+  function chgCell(v, text){
+    var td = el("td", {"class":"num chg-cell"});
+    if (!isNum(v)) { td.appendChild(el("span", {"class":"empty"}, "—")); return td; }
+    var c = el("span", {"class":"chg " + dir(v)});
+    c.appendChild(arrow(v)); c.appendChild(document.createTextNode(text));
+    c.setAttribute("aria-label", (v > 0 ? "상승 " : v < 0 ? "하락 " : "보합 ") + text);
+    td.appendChild(c); return td;
+  }
+  function shortDate(s){ return s ? s.slice(2).replace(/-/g, ".") : ""; }
+
+  /* 머리 */
+  document.getElementById("m-week").textContent = D.기준주 || "-";
+  document.getElementById("m-made").textContent = D.만든날 || "-";
+
+  /* 담당자 의견 — 사람이 정한 문장만 들어간다 */
+  if (typeof D.의견 === "string" && D.의견.trim()) {
+    var mp = document.getElementById("memo"); mp.textContent = D.의견.trim(); mp.className = "said";
+  }
+
+  /* 요약 */
+  var sum = document.getElementById("summary");
+  if (!D.요약.length) sum.appendChild(el("li", {}, PENDING));
+  D.요약.forEach(function(t){ sum.appendChild(el("li", {}, t)); });
+
+  /* 작은 추이선 */
+  function spark(points){
+    var vals = points.map(function(p){ return p[1]; }).filter(isNum);
+    if (!vals.length) return pendingTag();
+    var w = 180, h = 40, pad = 3;
+    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals), rg = mx - mn || 1;
+    var s = svg("svg", {viewBox:"0 0 " + w + " " + h, width:w, height:h, "aria-hidden":"true"});
+    var step = vals.length > 1 ? (w - pad * 2) / (vals.length - 1) : 0;
+    var xy = vals.map(function(v, i){ return [pad + i * step, pad + (h - pad * 2) * (1 - (v - mn) / rg)]; });
+    if (xy.length > 1) s.appendChild(svg("polyline", {points:xy.map(function(p){ return p.join(","); }).join(" "), fill:"none", stroke:"#4D6686", "stroke-width":"1.5", "stroke-linejoin":"round"}));
+    var last = xy[xy.length - 1];
+    s.appendChild(svg("circle", {cx:last[0], cy:last[1], r:"3", fill:"#002452"}));
+    return s;
+  }
+
+  /* 지표 표 */
+  var tb = document.getElementById("ind-body");
+  if (!D.지표.length) {
+    var r0 = el("tr"); var c0 = el("td", {colspan:"6"}); c0.appendChild(pendingTag()); r0.appendChild(c0); tb.appendChild(r0);
+  }
+  D.지표.forEach(function(x){
+    var tr = el("tr");
+    var name = el("td", {"class":"name"}, x.이름); name.appendChild(el("span", {}, x.단위 || "")); tr.appendChild(name);
+    var now = el("td", {"class":"num now"});
+    if (isNum(x.이번주)) now.textContent = fmt(x.이번주, x.단위); else now.appendChild(pendingTag());
+    tr.appendChild(now);
+    var prev = el("td", {"class":"num prev"});
+    if (isNum(x.지난주)) prev.textContent = fmt(x.지난주, x.단위); else prev.appendChild(el("span", {"class":"empty"}, "값 없음"));
+    tr.appendChild(prev);
+    tr.appendChild(chgCell(x.변동, isNum(x.변동) ? fmt(Math.abs(x.변동), x.단위) : ""));
+    var rate = chgCell(x.변동률, isNum(x.변동률) ? fmt(Math.abs(x.변동률), null, 2) + "%" : ""); rate.className += " rate";
+    tr.appendChild(rate);
+    var sp = el("td", {"class":"spark"}); sp.appendChild(spark(x.추이 || [])); tr.appendChild(sp);
+    tb.appendChild(tr);
+  });
+
+  /* 추이 그래프 */
+  var GROUPS = [
+    {title:"원/달러 환율", names:["원/달러 환율"], colors:["#002452"]},
+    {title:"국고채 3년", names:["국고채 3년"], colors:["#002452"]},
+    {title:"국제유가", names:["두바이유", "브렌트유", "WTI"], colors:["#002452", "#C51F2A", "#99A7BA"]}
+  ];
+  var byName = {}; D.지표.forEach(function(x){ byName[x.이름] = x; });
+  var host = document.getElementById("charts");
+
+  function lineChart(g){
+    var box = el("div", {"class":"chart"});
+    var series = g.names.map(function(n, i){ return {name:n, color:g.colors[i], x:byName[n]}; }).filter(function(s){ return s.x && (s.x.추이 || []).some(function(p){ return p && isNum(p[1]); }); });
+    box.appendChild(el("h3", {}, g.title));
+    box.appendChild(el("div", {"class":"unit"}, series.length ? series[0].x.단위 : ""));
+    if (series.length > 1) {
+      var lg = el("ul", {"class":"legend"});
+      series.forEach(function(s){ var li = el("li"); var i = el("i"); i.style.background = s.color; li.appendChild(i); li.appendChild(document.createTextNode(s.name)); lg.appendChild(li); });
+      box.appendChild(lg);
+    }
+    if (!series.length) { var p = el("div", {"class":"none"}); p.appendChild(pendingTag()); box.appendChild(p); return box; }
+
+    /* 날짜로 맞춘다: 모든 계열 날짜의 합집합을 x 축으로, 계열마다 날짜→값 */
+    var seen = {};
+    series.forEach(function(se){
+      se.byDate = {};
+      se.x.추이.forEach(function(p){ if (p && p[0] && isNum(p[1])) { se.byDate[p[0]] = p[1]; seen[p[0]] = 1; } });
+    });
+    var dates = Object.keys(seen).sort();
+    var all = [];
+    series.forEach(function(se){ dates.forEach(function(dt){ if (dt in se.byDate) all.push(se.byDate[dt]); }); });
+    var mn = Math.min.apply(null, all), mx = Math.max.apply(null, all);
+    var span = (mx - mn) || Math.abs(mx) || 1; mn -= span * 0.08; mx += span * 0.08;
+    var W = 340, H = 190, L = 44, R = 8, T = 8, B = 22;
+    var n = dates.length, step = n > 1 ? (W - L - R) / (n - 1) : 0;
+    function X(i){ return L + i * step; }
+    function Y(v){ return T + (H - T - B) * (1 - (v - mn) / (mx - mn)); }
+    var s = svg("svg", {viewBox:"0 0 " + W + " " + H, role:"img", "aria-label":g.title + " 최근 " + n + "주 추이"});
+    var d = digits(series[0].x.단위);
+    for (var k = 0; k <= 3; k++) {
+      var v = mn + (mx - mn) * k / 3, y = Y(v);
+      s.appendChild(svg("line", {x1:L, x2:W - R, y1:y, y2:y, "class":"grid"}));
+      var t = svg("text", {x:L - 6, y:y + 3.5, "text-anchor":"end", "class":"axis"}); t.textContent = fmt(v, null, d === 3 ? 1 : 0); s.appendChild(t);
+    }
+    var lastMonth = "";
+    dates.forEach(function(dt, i){
+      var m = dt.slice(0, 7);
+      if (m !== lastMonth && (m.slice(5) === "01" || m.slice(5) === "04" || m.slice(5) === "07" || m.slice(5) === "10")) {
+        var tx = svg("text", {x:X(i), y:H - 6, "text-anchor":"middle", "class":"axis"}); tx.textContent = m.slice(2).replace("-", "."); s.appendChild(tx);
+      }
+      lastMonth = m;
+    });
+    series.forEach(function(se){
+      var pts = []; dates.forEach(function(dt, i){ if (dt in se.byDate) pts.push(X(i) + "," + Y(se.byDate[dt])); });
+      if (pts.length > 1) s.appendChild(svg("polyline", {points:pts.join(" "), fill:"none", stroke:se.color, "stroke-width":"2", "stroke-linejoin":"round", "stroke-linecap":"round"}));
+      else if (pts.length === 1) { var q = pts[0].split(","); s.appendChild(svg("circle", {cx:q[0], cy:q[1], r:"3.5", fill:se.color})); }
+    });
+    var guide = svg("line", {y1:T, y2:H - B, stroke:"#111", "stroke-width":"1", "stroke-dasharray":"2 3", opacity:"0"});
+    s.appendChild(guide);
+    box.appendChild(s);
+    var tip = el("div", {"class":"tip", "aria-hidden":"true"}); box.appendChild(tip);
+
+    function show(evt){
+      var r = s.getBoundingClientRect();
+      var px = (evt.clientX - r.left) / r.width * W;
+      var i = Math.max(0, Math.min(n - 1, Math.round((px - L) / (step || 1))));
+      guide.setAttribute("x1", X(i)); guide.setAttribute("x2", X(i)); guide.setAttribute("opacity", "1");
+      tip.textContent = "";
+      tip.appendChild(el("div", {}, dates[i]));
+      series.forEach(function(se){ var v = se.byDate[dates[i]]; tip.appendChild(el("div", {}, se.name + "  " + (isNum(v) ? fmt(v, se.x.단위) : "값 없음"))); });
+      var bx = box.getBoundingClientRect();
+      var left = evt.clientX - bx.left + 12; if (left > bx.width - 150) left = evt.clientX - bx.left - 150;
+      tip.style.left = left + "px"; tip.style.top = (evt.clientY - bx.top - 10) + "px";
+      tip.classList.add("on");
+    }
+    function hide(){ guide.setAttribute("opacity", "0"); tip.classList.remove("on"); }
+    s.addEventListener("pointermove", show); s.addEventListener("pointerleave", hide);
+    return box;
+  }
+  GROUPS.forEach(function(g){ host.appendChild(lineChart(g)); });
+
+  /* 비철금속 */
+  var mh = document.getElementById("metal");
+  if (!D.비철.length) {
+    var nm = el("div", {"class":"none"}); nm.appendChild(el("strong", {}, PENDING));
+    nm.appendChild(document.createTextNode("조달청 화면은 조회한 날 값만 보여 줍니다. 매주 받아 쌓으면 지난주 값이 생깁니다."));
+    mh.appendChild(nm);
+  } else {
+    var mt = el("table", {"class":"metal"});
+    var hd = el("tr"); ["품목", "이번 주", "지난주", "변동"].forEach(function(h){ hd.appendChild(el("th", {}, h)); });
+    var th = el("thead"); th.appendChild(hd); mt.appendChild(th);
+    var mb = el("tbody");
+    D.비철.forEach(function(x){
+      var tr = el("tr");
+      var nameTd = el("td", {}, x.이름); nameTd.appendChild(el("div", {"class":"empty"}, (x.단위 || "") + (x.기준일 ? " · " + x.기준일 : ""))); tr.appendChild(nameTd);
+      tr.appendChild(el("td", {"class":"num"}, isNum(x.값) ? fmt(x.값, x.단위, 0) : "—"));
+      var pv = el("td", {"class":"num"}); if (isNum(x.지난주)) pv.textContent = fmt(x.지난주, x.단위, 0); else pv.appendChild(pendingTag()); tr.appendChild(pv);
+      var dv = isNum(x.값) && isNum(x.지난주) ? x.값 - x.지난주 : null;
+      tr.appendChild(chgCell(dv, isNum(dv) ? fmt(Math.abs(dv), x.단위, 0) : ""));
+      mb.appendChild(tr);
+    });
+    mt.appendChild(mb); mh.appendChild(mt);
+  }
+
+  /* 기사 */
+  var nh = document.getElementById("news");
+  if (!D.기사.length) {
+    var nn = el("div", {"class":"none"}); nn.appendChild(el("strong", {}, PENDING));
+    nn.appendChild(document.createTextNode("RSS는 최근 기사만 줍니다. 매주 받아 쌓습니다."));
+    nh.appendChild(nn);
+  } else {
+    var ul = el("ul", {"class":"news"});
+    D.기사.slice(0, 5).forEach(function(a){
+      var li = el("li");
+      li.appendChild(el("span", {"class":"when num"}, shortDate(a.날짜) + (a.매체 ? " · " + a.매체 : "")));
+      var link = /^https?:\/\//.test(a.링크 || "") ? el("a", {href:a.링크, target:"_blank", rel:"noopener"}, a.제목) : el("span", {}, a.제목);
+      li.appendChild(link); ul.appendChild(li);
+    });
+    nh.appendChild(ul);
+  }
+
+  /* 출처 */
+  var so = document.getElementById("sources"); var seen = {}, last = {};
+  D.지표.forEach(function(x){
+    var key = x.출처 || ""; if (!key) return;
+    var line = (seen[key] ? seen[key] + " · " : "") + x.이름; seen[key] = line;
+    if (x.관측시각 && (!last[key] || x.관측시각 > last[key])) last[key] = x.관측시각;
+  });
+  Object.keys(seen).forEach(function(k){
+    var t = last[k] ? " (수집 DB 반영 " + last[k].replace("T", " ").slice(0, 16) + ")" : "";
+    so.appendChild(el("li", {}, seen[k] + " — " + k + t));
+  });
+})();
+</script>
+</body>
+</html>

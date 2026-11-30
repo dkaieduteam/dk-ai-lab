@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>직무별 수집 출처 목록</title>
+<style>
+:root{
+  --primary:#002452;--primary-deep:#00224A;--accent-red:#C51F2A;
+  --fg:#111;--lead:#555;--body:#666;--sub:#888;
+  --surface:#F5F5F5;--surface-subtle:#F7F7F7;--chip:#E8E8E8;--border:#DDD;
+  --c1:#002452;--c2:#4D6686;--c3:#99A7BA;
+  --font:'Noto Sans KR',"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --tracking:-0.04em;--radius-card:24px;--radius-pill:999px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;background:#fff;color:var(--fg);font-family:var(--font);letter-spacing:var(--tracking);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+::selection{background:var(--primary);color:#fff}
+a{color:var(--primary);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-color:var(--accent-red)}
+:focus-visible{outline:2px solid var(--accent-red);outline-offset:2px;border-radius:4px}
+code{font-family:Consolas,"D2Coding",monospace;font-size:.9em;letter-spacing:0;background:var(--surface);padding:1px 6px;border-radius:6px;color:var(--fg)}
+.wrap{max-width:1296px;margin:0 auto;padding:0 72px}
+header.top{padding:88px 0 48px}
+header.top h1{font-size:48px;line-height:1.4;font-weight:700;margin:0 0 16px;text-wrap:balance}
+header.top .lead{font-size:18px;line-height:1.78;color:var(--lead);margin:0;max-width:62ch}
+header.top ul{margin:28px 0 0;padding:20px 24px 20px 40px;background:var(--surface-subtle);border-radius:var(--radius-card);color:var(--body);font-size:15px;line-height:1.75;max-width:880px}
+header.top li+li{margin-top:4px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--chip)}
+.bar .wrap{display:flex;flex-direction:column;gap:10px;padding-top:14px;padding-bottom:14px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row .lbl{font-size:13px;font-weight:700;letter-spacing:0;color:var(--sub);width:40px;flex:none}
+.chip{font:inherit;font-size:14px;font-weight:500;letter-spacing:var(--tracking);border:1px solid var(--border);background:#fff;color:var(--fg);border-radius:var(--radius-pill);padding:3px 14px 5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{border-color:var(--primary)}
+.chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.chip.on .dot{box-shadow:0 0 0 2px #fff}
+.toggle{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;cursor:pointer;user-select:none}
+.toggle input{width:18px;height:18px;accent-color:var(--primary);margin:0}
+.count{font-size:13px;letter-spacing:0;color:var(--sub);font-variant-numeric:tabular-nums}
+.count b{color:var(--fg)}
+nav.toc{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:14px;padding:28px 0 0}
+nav.toc a{color:var(--body);text-decoration:none}
+nav.toc a:hover{color:var(--primary);text-decoration:underline}
+main{padding-bottom:160px}
+section{padding-top:72px}
+section h2{font-size:32px;line-height:1.45;font-weight:700;margin:0 0 20px;padding-top:18px;border-top:2px solid var(--fg)}
+section.info h2{font-size:26px;border-top-width:1px;border-top-color:var(--border)}
+section p{color:var(--body);margin:12px 0;max-width:72ch}
+section ul{color:var(--body);margin:8px 0;padding-left:22px}
+.prompt{position:relative;background:var(--primary);color:#fff;border-radius:16px;margin:10px 0 18px;max-width:880px}
+.prompt pre{margin:0;padding:18px 96px 18px 22px;font-family:var(--font);letter-spacing:var(--tracking);font-size:16px;line-height:1.75;white-space:pre-wrap;word-break:keep-all}
+.copy{position:absolute;top:12px;right:12px;font:inherit;font-size:13px;font-weight:700;letter-spacing:0;border:0;border-radius:16px;background:var(--accent-red);color:#fff;padding:5px 14px 6px;cursor:pointer}
+.copy:hover{background:#a81a24}
+.copy.done{background:#fff;color:var(--primary)}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;table-layout:auto;font-size:15px;line-height:1.65}
+th{text-align:left;font-size:13px;font-weight:700;letter-spacing:0;color:var(--sub);background:var(--surface-subtle);padding:10px 14px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:14px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--body)}
+table.src{table-layout:fixed;min-width:960px}
+td.what{color:var(--fg);font-weight:700}
+td.from{word-break:break-all}
+td.from a{word-break:break-all}
+tbody tr:hover td{background:#FAFBFC}
+.m{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;letter-spacing:0;border-radius:var(--radius-pill);padding:1px 10px 2px;color:#fff}
+.m1{background:var(--c1)}.m2{background:var(--c2)}.m3{background:var(--c3);color:var(--fg)}.m4{background:#fff;color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dot.m4{box-shadow:inset 0 0 0 1.5px var(--fg)}
+.k{font-size:14px}
+.k.free{color:var(--primary);font-weight:700}
+.k code{white-space:nowrap}
+table.plain td:first-child{color:var(--fg);font-weight:700;white-space:nowrap}
+.empty{display:none;padding:56px 0;text-align:center;color:var(--body)}
+.hide{display:none!important}
+footer{border-top:1px solid var(--border);padding:28px 0 60px;color:var(--sub);font-size:13px;letter-spacing:0}
+@media (max-width:1023px){.wrap{padding:0 40px}header.top h1{font-size:36px}}
+@media (max-width:767px){
+  .wrap{padding:0 16px}
+  header.top{padding:48px 0 28px}
+  header.top h1{font-size:28px}
+  header.top .lead{font-size:16px}
+  header.top ul{padding:16px 16px 16px 34px}
+  html{scroll-padding-top:200px}
+  .bar{position:static}
+  .row{flex-wrap:wrap}
+  .row .lbl{width:100%}
+  .toggle{margin-left:0}
+  section{padding-top:48px}
+  section h2{font-size:24px}
+  .prompt pre{padding:16px 16px 56px;font-size:15px}
+  .copy{top:auto;bottom:12px}
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  table.src tr,table.plain tr{border-bottom:1px solid var(--border);padding:12px 0}
+  table.src{min-width:0}
+  td{border:0;padding:2px 0;display:flex;gap:10px}
+  td.what,table.plain td:first-child{display:block}
+  td[data-l]:not(.what)::before{content:attr(data-l);display:inline-block;width:56px;flex:none;font-size:12px;font-weight:700;letter-spacing:0;color:var(--sub)}
+  td.what{font-size:16px;margin-bottom:4px}
+  table.plain td:first-child{white-space:normal}
+  table.plain td:first-child::before{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chip{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>직무별 수집 출처 목록</h1>
+<p class="lead">업무에 쓸 만한 공개 데이터를 직무별로 모았습니다. 공공 API, 언론사 RSS, 파일 주소, 화면 크롤링 네 가지 방법으로 나눠 두었습니다.</p>
+<ul><li>2026-11-16 기준으로 출처마다 직접 호출해 응답을 확인했습니다.</li><li>출처는 바뀝니다. 주소가 안 되면 그 사실을 AI에게 알리고 새 출처를 찾게 합니다.</li><li>회사 시스템(ERP·그룹웨어·사내 게시판)은 수집 대상이 아닙니다.</li><li>인증키는 <code>web-collecter\.env</code> 에 메모장으로 직접 넣습니다. 대화창에 붙여 넣지 않습니다.</li></ul>
+<nav class="toc" aria-label="목차"><a href="#s0">쓰는 프롬프트</a><a href="#s1">방법 네 가지</a><a href="#s2">공통</a><a href="#s3">영업·기획</a><a href="#s4">재무·IR</a><a href="#s5">구매·생산</a><a href="#s6">인사·노무</a><a href="#s7">안전·환경</a><a href="#s8">IT·DX</a><a href="#s9">키 받는 곳</a><a href="#s10">다루지 않는 것</a></nav>
+</div></header>
+<div class="bar"><div class="wrap">
+<div class="row" role="group" aria-label="직무"><span class="lbl">직무</span><button type="button" class="chip on" data-f="job" data-v="">전체</button><button type="button" class="chip" data-f="job" data-v="공통">공통</button><button type="button" class="chip" data-f="job" data-v="영업·기획">영업·기획</button><button type="button" class="chip" data-f="job" data-v="재무·IR">재무·IR</button><button type="button" class="chip" data-f="job" data-v="구매·생산">구매·생산</button><button type="button" class="chip" data-f="job" data-v="인사·노무">인사·노무</button><button type="button" class="chip" data-f="job" data-v="안전·환경">안전·환경</button><button type="button" class="chip" data-f="job" data-v="IT·DX">IT·DX</button></div>
+<div class="row" role="group" aria-label="방법"><span class="lbl">방법</span><button type="button" class="chip on" data-f="m" data-v="">전체</button><button type="button" class="chip" data-f="m" data-v="1"><span class="dot m1"></span>API</button><button type="button" class="chip" data-f="m" data-v="2"><span class="dot m2"></span>파일 주소</button><button type="button" class="chip" data-f="m" data-v="3"><span class="dot m3"></span>RSS</button><button type="button" class="chip" data-f="m" data-v="4"><span class="dot m4"></span>크롤링</button>
+<label class="toggle"><input type="checkbox" id="free">키 없이 되는 것만</label>
+<span class="count"><b id="shown">38</b> / 38개</span></div>
+</div></div>
+<main><div class="wrap">
+<section id="s0" class="info"><h2>쓰는 프롬프트</h2>
+<p>목록에 있는 출처:</p>
+<div class="prompt"><pre>[                              ] 를 모으고 싶어. 어느 방법이 맞는지 보고, 되면 한 건만 가져와 줘.
+출처: [                              ]</pre><button type="button" class="copy">복사</button></div>
+<p>키가 필요한 출처는 끝에 한 줄을 붙입니다.</p>
+<div class="prompt"><pre>키: .env 의 [키 이름]</pre><button type="button" class="copy">복사</button></div>
+<p>목록에 없는 자료:</p>
+<div class="prompt"><pre>[직무] 업무로 [무엇]을 매주 보고 있어. 믿을 만한 공개 출처를 세 곳 찾아서, 각각 어느 방법으로 가져올 수 있는지 알려 줘.</pre><button type="button" class="copy">복사</button></div>
+</section>
+<section id="s1" class="info"><h2>방법 네 가지</h2>
+<div class="tbl"><table class="plain"><thead><tr><th>방법</th><th>가져오는 방식</th><th>이런 출처</th></tr></thead><tbody><tr><td data-l="방법">① API</td><td data-l="가져오는 방식">기관이 프로그램용으로 열어 둔 창구에 요청해 값을 받습니다</td><td data-l="이런 출처">한국은행 ECOS, 공공데이터포털</td></tr><tr><td data-l="방법">② 파일 주소</td><td data-l="가져오는 방식">내려받기 버튼 뒤에 있는 파일 주소로 바로 받습니다</td><td data-l="이런 출처">오피넷 CSV, CISA JSON</td></tr><tr><td data-l="방법">③ RSS</td><td data-l="가져오는 방식">새 글 목록을 정해진 주소에서 받습니다. 최근 글만 옵니다</td><td data-l="이런 출처">언론사·부처 RSS</td></tr><tr><td data-l="방법">④ 크롤링</td><td data-l="가져오는 방식">화면에 보이는 표와 글을 읽어 옵니다</td><td data-l="이런 출처">조달청 비축물자, 부처 보도자료 목록</td></tr></tbody></table></div>
+</section>
+<section id="s2" class="job" data-job="공통"><h2>공통</h2>
+<div class="tbl"><table class="src"><colgroup><col style="width:19%"><col style="width:19%"><col style="width:11%"><col style="width:35%"><col style="width:16%"></colgroup><thead><tr><th>자료</th><th>업무에서 쓰는 곳</th><th>방법</th><th>출처</th><th>키</th></tr></thead><tbody><tr data-job="공통" data-m="1" data-free="1"><td class="what" data-l="자료">환율·금리 등 100대 통계지표</td><td class="use" data-l="업무">주간 경영환경 브리핑</td><td data-l="방법"><span class="m m1">① API</span></td><td class="from" data-l="출처">한국은행 ECOS <code>KeyStatisticList</code> <a href="https://ecos.bok.or.kr/api/" target="_blank" rel="noopener">ecos.bok.or.kr/api</a></td><td data-l="키"><span class="k free">없음(sample 키) · 전체 기간은 <code>ECOS_API_KEY</code></span></td></tr><tr data-job="공통" data-m="2" data-free="1"><td class="what" data-l="자료">국내 휘발유·경유 가격</td><td class="use" data-l="업무">차량 운영비·출장 경비 기준</td><td data-l="방법"><span class="m m2">② 파일 주소</span></td><td class="from" data-l="출처">오피넷 국내 유가 <a href="https://www.opinet.co.kr" target="_blank" rel="noopener">www.opinet.co.kr</a></td><td data-l="키"><span class="k free">없음</span></td></tr><tr data-job="공통" data-m="3" data-free="1"><td class="what" data-l="자료">경제 기사</td><td class="use" data-l="업무">아침 업무 브리핑</td><td data-l="방법"><span class="m m3">③ RSS</span></td><td class="from" data-l="출처">연합뉴스 경제 <a href="https://www.yna.co.kr/rss/economy.xml" target="_blank" rel="noopener">www.yna.co.kr/rss/economy.xml</a></td><td data-l="키"><span class="k free">없음</span></td></tr><tr data-job="공통" data-m="3" data-free="1"><td class="what" data-l="자료">경제 기사</td><td class="use" data-l="업무">아침 업무 브리핑</td><td data-l="방법"><span class="m m3">③ RSS</span></td><td class="from" data-l="출처">한국경제 경제 <a href="https://www.hankyung.com/feed/economy" target="_blank" rel="noopener">www.hankyung.com/feed/economy</a></td><td data-l="키"><span class="k free">없음</span></td></tr><tr data-job="공통" data-m="3" data-free="1"><td class="what" data-l="자료">경제 기사</td><td class="use" data-l="업무">아침 업무 브리핑</td><td data-l="방법"><span class="m m3">③ RSS</span></td><td class="from" data-l="출처">매일경제 경제 <a href="https://www.mk.co.kr/rss/30100041/" target="_blank" rel="noopener">www.mk.co.kr/rss/30100041</a></td><td data-l="키"><span class="k free">없음</span></td></tr><tr data-job="공통" data-m="3" data-free="1"><td class="what" data-l="자료">경제 기사</td><td class="use" data-l="업무">아침 업무 브리핑</td><td data-l="방법"><span class="m m3">③ RSS</span></td><td class="from" data-l="출처">서울경제 경제 <a href="https://www.sedaily.com/rss/economy" target="_blank" rel="noopener">www.sedaily.com/rss/economy</a></td><td data-l="키"><span class="k free">없음</span></td></tr></tbody></table></div>
+</section>
+<section id="s3" class="job" data-job="영업·기획"><h2>영업·기획</h2>
+<div class="tbl"><table class="src"><colgroup><col style="width:19%"><col style="width:19%"><col style="width:11%"><col style="width:35%"><col style="width:16%"></colgroup><thead><tr><th>자료</th><th>업무에서 쓰는 곳</th><th>방법</th><th>출처</th><th>키</th></tr></thead><tbody><tr data-job="영업·기획" data-m="3" data-free="1"><td class="what" data-l="자료">산업통상 보도자료</td><td class="use" data-l="업무">통상·산업 정책 변화 확인</td><td data-l="방법"><span class="m m3">③ RSS</span></td><td class="from" data-l="출처">산업통상부 보도자료 RSS <a href="https://www.motir.go.kr" target="_blank" rel="noopener">www.motir.go.kr</a></td><td data-l="키"><span class="k free">없음</span></td></tr><tr data-job="영업·기획" data-m="1" data-free="0"><td class="what" data-l="자료">공공 입찰공고</td><td class="use" data-l="업무">공공 발주 영업 기회</td><td data-l="방법"><span class="m m1">① API</span></td><td class="from" data-l="출처">공공데이터포털 「조달청 나라장터 입찰공고정보서비스」</td><td data-l="키"><span class="k"><code>DATAGOKR_KEY</code></span></td></tr><tr data-job="영업·기획" data-m="1" data-free="0"><td class="what" data-l="자료">건축 인허가·착공</td><td class="use" data-l="업무">철근·형강 수요 선행지표</td><td data-l="방법"><span class="m m1">① API</span></td><td class="from" data-l="출처">공공데이터포털 「국토교통부 건축HUB 건축인허가정보」</td><td data-l="키"><span class="k"><code>DATAGOKR_KEY</code></span></td></tr><tr data-job="영업·기획" data-m="1" data-free="0"><td class="what" data-l="자료">해외시장 뉴스</td><td class="use" data-l="업무">수출 국가별 시장 동향</td><td data-l="방법"><span class="m m1">① API</span></td><td class="from" data-l="출처">공공데이터포털 「KOTRA 해외시장뉴스」</td><td data-l="키"><span class="k"><code>DATAGOKR_KEY</code></span></td></tr><tr data-job="영업·기획" data-m="1" data-free="0"><td class="what" data-l="자료">국가 통계(생산·출하·수요)</td><td class="use" data-l="업무">업황 지표 정리</td><td data-l="방법"><span class="m m1">① API</span></td><td class="from" data-l="출처">KOSIS 공유서비스 <a href="https://kosis.kr/openapi/" target="_blank" rel="noopener">kosis.kr/openapi</a></td><td data-l="키"><span class="k">KOSIS 인증키</span></td></tr><tr data-job="영업·기획" data-m="3" data-free="0"><td class="what" data-l="자료">기업 지원사업 공고</td><td class="use" data-l="업무">정부 지원사업 검토</td><td data-l="방법"><span class="m m3">③ RSS</span></td><td class="from" data-l="출처">기업마당 <a href="https://www.bizinfo.go.kr" target="_blank" rel="noopener">www.bizinfo.go.kr</a></td><td data-l="키"><span class="k">기업마당 인증키</span></td></tr><tr data-job="영업·기획" data-m="3" data-free="1"><td class="what" data-l="자료">철강·금속 업계 기사</td><td class="use" data-l="업무">업계 동향 브리핑</td><td data-l="방법"><span class="m m3">③ RSS</span></td><td class="from" data-l="출처">철강금속신문 <a href="https://www.snmnews.com/rss/allArticle.xml" target="_blank" rel="noopener">www.snmnews.com/rss/allArticle.xml</a></td><td data-l="키"><span class="k free">없음</span></td></tr><tr data-job="영업·기획" data-m="3" data-free="1"><td class="what" data-l="자료">물류 업계 기사</td><td class="use" data-l="업무">물류·운송 동향 브리핑</td><td data-l="방법"><span class="m m3">③ RSS</span></td><td class="from" data-l="출처">물류신문 <a href="https://www.klnews.co.kr/rss/allArticle.xml" target="_blank" rel="noopener">www.klnews.co.kr/rss/allArticle.xml</a> · 카고뉴스 <a href="https://www.cargonews.co.kr/rss/allArticle.xml" target="_blank" rel="noopener">www.cargonews.co.kr/rss/allArticle.xml</a></td><td data-l="키"><span class="k free">없음</span></td></tr></tbody></table></div>
+</section>
+<section id="s4" class="job" data-job="재무·IR"><h2>재무·IR</h2>
+<div class="tbl"><table class="src"><colgroup><col style="width:19%"><col style="width:19%"><col style="width:11%"><col style="width:35%"><col style="width:16%"></colgroup><thead><tr><th>자료</th><th>업무에서 쓰는 곳</th><th>방법</th><th>출처</th><th>키</th></tr></thead><tbody><tr data-job="재무·IR" data-m="1" data-free="1"><td class="what" data-l="자료">기준금리·국고채 금리</td><td class="use" data-l="업무">금리 추이·조달 비용 검토</td><td data-l="방법"><span class="m m1">① API</span></td><td class="from" data-l="출처">한국은행 ECOS 통계표 722Y001 · 817Y002</td><td data-l="키"><span class="k free">없음(sample 키)</span></td></tr><tr data-job="재무·IR" data-m="1" data-free="0"><td class="what" data-l="자료">원/달러 등 환율 전체 기간</td><td class="use" data-l="업무">환율 추이·외화 평가</td><td data-l="방법"><span class="m m1">① API</span></td><td class="from" data-l="출처">한국은행 ECOS 개인 인증키 <a href="https://ecos.bok.or.kr/api/" target="_blank" rel="noopener">ecos.bok.or.kr/api</a></td><td data-l="키"><span class="k"><code>ECOS_API_KEY</code></span></td></tr><tr data-job="재무·IR" data-m="1" data-free="0"><td class="what" data-l="자료">공시 목록</td><td class="use" data-l="업무">경쟁사·거래처 공시 확인</td><td data-l="방법"><span class="m m1">① API</span></td><td class="from" data-l="출처">금융감독원 OpenDART <a href="https://opendart.fss.or.kr" target="_blank" rel="noopener">opendart.fss.or.kr</a></td><td data-l="키"><span class="k"><code>OPENDART_KEY</code></span></td></tr><tr data-job="재무·IR" data-m="1" data-free="0"><td class="what" data-l="자료">상장 주식 시세</td><td class="use" data-l="업무">동종 업계 주가 비교</td><td data-l="방법"><span class="m m1">① API</span></td><td class="from" data-l="출처">공공데이터포털 「금융위원회 주식시세정보」</td><td data-l="키"><span class="k"><code>DATAGOKR_KEY</code></span></td></tr></tbody></table></div>
+</section>
+<section id="s5" class="job" data-job="구매·생산"><h2>구매·생산</h2>
+<div class="tbl"><table class="src"><colgroup><col style="width:19%"><col style="width:19%"><col style="width:11%"><col style="width:35%"><col style="width:16%"></colgroup><thead><tr><th>자료</th><th>업무에서 쓰는 곳</th><th>방법</th><th>출처</th><th>키</th></tr></thead><tbody><tr data-job="구매·생산" data-m="4" data-free="1"><td class="what" data-l="자료">비철금속 방출가격·LME 가격</td><td class="use" data-l="업무">원자재 단가 추이</td><td data-l="방법"><span class="m m4">④ 크롤링</span></td><td class="from" data-l="출처">조달청 비축물자 <a href="https://www.pps.go.kr/bichuk/index.do" target="_blank" rel="noopener">www.pps.go.kr/bichuk/index.do</a></td><td data-l="키"><span class="k free">없음</span></td></tr><tr data-job="구매·생산" data-m="2" data-free="1"><td class="what" data-l="자료">국제유가(두바이·브렌트·WTI)</td><td class="use" data-l="업무">에너지·운송 원가 추이</td><td data-l="방법"><span class="m m2">② 파일 주소</span></td><td class="from" data-l="출처">오피넷 국제유가 <a href="https://www.opinet.co.kr" target="_blank" rel="noopener">www.opinet.co.kr</a></td><td data-l="키"><span class="k free">없음</span></td></tr><tr data-job="구매·생산" data-m="1" data-free="0"><td class="what" data-l="자료">전력 도매가격(SMP)</td><td class="use" data-l="업무">전력비 추이</td><td data-l="방법"><span class="m m1">① API</span></td><td class="from" data-l="출처">공공데이터포털 「한국전력거래소 계통한계가격」</td><td data-l="키"><span class="k"><code>DATAGOKR_KEY</code></span></td></tr><tr data-job="구매·생산" data-m="1" data-free="0"><td class="what" data-l="자료">품목별 수출입 실적</td><td class="use" data-l="업무">철강 품목(HS 72·73류) 수출입 추이</td><td data-l="방법"><span class="m m1">① API</span></td><td class="from" data-l="출처">공공데이터포털 「관세청 품목별 수출입실적」</td><td data-l="키"><span class="k"><code>DATAGOKR_KEY</code></span></td></tr><tr data-job="구매·생산" data-m="3" data-free="1"><td class="what" data-l="자료">철강·원자재 기사</td><td class="use" data-l="업무">원자재 시황 브리핑</td><td data-l="방법"><span class="m m3">③ RSS</span></td><td class="from" data-l="출처">철강금속신문 <a href="https://www.snmnews.com/rss/allArticle.xml" target="_blank" rel="noopener">www.snmnews.com/rss/allArticle.xml</a></td><td data-l="키"><span class="k free">없음</span></td></tr><tr data-job="구매·생산" data-m="3" data-free="1"><td class="what" data-l="자료">전력·에너지 기사</td><td class="use" data-l="업무">전력 요금·수급 동향</td><td data-l="방법"><span class="m m3">③ RSS</span></td><td class="from" data-l="출처">전기신문 <a href="https://www.electimes.com/rss/allArticle.xml" target="_blank" rel="noopener">www.electimes.com/rss/allArticle.xml</a></td><td data-l="키"><span class="k free">없음</span></td></tr></tbody></table></div>
+</section>
+<section id="s6" class="job" data-job="인사·노무"><h2>인사·노무</h2>
+<div class="tbl"><table class="src"><colgroup><col style="width:19%"><col style="width:19%"><col style="width:11%"><col style="width:35%"><col style="width:16%"></colgroup><thead><tr><th>자료</th><th>업무에서 쓰는 곳</th><th>방법</th><th>출처</th><th>키</th></tr></thead><tbody><tr data-job="인사·노무" data-m="3" data-free="1"><td class="what" data-l="자료">고용노동 정책·공지·법령 소식</td><td class="use" data-l="업무">노무 제도 변경 확인</td><td data-l="방법"><span class="m m3">③ RSS</span></td><td class="from" data-l="출처">고용노동부 RSS <a href="https://www.moel.go.kr/rss/policy.do" target="_blank" rel="noopener">www.moel.go.kr/rss/policy.do</a> · <code>notice.do</code> · <code>lawinfo.do</code></td><td data-l="키"><span class="k free">없음</span></td></tr><tr data-job="인사·노무" data-m="4" data-free="1"><td class="what" data-l="자료">고용노동부 보도자료</td><td class="use" data-l="업무">정책 발표 확인</td><td data-l="방법"><span class="m m4">④ 크롤링</span></td><td class="from" data-l="출처">고용노동부 보도자료 목록 <a href="https://www.moel.go.kr" target="_blank" rel="noopener">www.moel.go.kr</a></td><td data-l="키"><span class="k free">없음</span></td></tr><tr data-job="인사·노무" data-m="1" data-free="0"><td class="what" data-l="자료">법령 검색·시행일</td><td class="use" data-l="업무">근로기준법 등 개정·시행일 확인</td><td data-l="방법"><span class="m m1">① API</span></td><td class="from" data-l="출처">법제처 국가법령정보 공동활용 <a href="https://open.law.go.kr" target="_blank" rel="noopener">open.law.go.kr</a></td><td data-l="키"><span class="k">법제처 OC(신청 ID)</span></td></tr><tr data-job="인사·노무" data-m="1" data-free="0"><td class="what" data-l="자료">임금·근로 통계</td><td class="use" data-l="업무">임금·근로시간 비교 자료</td><td data-l="방법"><span class="m m1">① API</span></td><td class="from" data-l="출처">KOSIS 공유서비스 <a href="https://kosis.kr/openapi/" target="_blank" rel="noopener">kosis.kr/openapi</a></td><td data-l="키"><span class="k">KOSIS 인증키</span></td></tr></tbody></table></div>
+</section>
+<section id="s7" class="job" data-job="안전·환경"><h2>안전·환경</h2>
+<div class="tbl"><table class="src"><colgroup><col style="width:19%"><col style="width:19%"><col style="width:11%"><col style="width:35%"><col style="width:16%"></colgroup><thead><tr><th>자료</th><th>업무에서 쓰는 곳</th><th>방법</th><th>출처</th><th>키</th></tr></thead><tbody><tr data-job="안전·환경" data-m="1" data-free="0"><td class="what" data-l="자료">기상특보(폭염·한파·강풍)</td><td class="use" data-l="업무">옥외 작업 조정 판단</td><td data-l="방법"><span class="m m1">① API</span></td><td class="from" data-l="출처">공공데이터포털 「기상청 기상특보 조회서비스」</td><td data-l="키"><span class="k"><code>DATAGOKR_KEY</code></span></td></tr><tr data-job="안전·환경" data-m="1" data-free="0"><td class="what" data-l="자료">국내 재해사례</td><td class="use" data-l="업무">안전 교육·위험성 평가 사례</td><td data-l="방법"><span class="m m1">① API</span></td><td class="from" data-l="출처">공공데이터포털 「한국산업안전보건공단 국내재해사례」</td><td data-l="키"><span class="k"><code>DATAGOKR_KEY</code></span></td></tr><tr data-job="안전·환경" data-m="1" data-free="0"><td class="what" data-l="자료">대기질(미세먼지)</td><td class="use" data-l="업무">사업장 주변 대기 상황</td><td data-l="방법"><span class="m m1">① API</span></td><td class="from" data-l="출처">공공데이터포털 「에어코리아 대기오염정보」</td><td data-l="키"><span class="k"><code>DATAGOKR_KEY</code></span></td></tr><tr data-job="안전·환경" data-m="4" data-free="1"><td class="what" data-l="자료">환경 정책 보도자료</td><td class="use" data-l="업무">환경 규제 변화 확인</td><td data-l="방법"><span class="m m4">④ 크롤링</span></td><td class="from" data-l="출처">기후에너지환경부 보도자료 <a href="https://mcee.go.kr/home/web/index.do?menuId=10598" target="_blank" rel="noopener">mcee.go.kr/home/web/index.do?menuId=10598</a></td><td data-l="키"><span class="k free">없음</span></td></tr><tr data-job="안전·환경" data-m="3" data-free="1"><td class="what" data-l="자료">안전 업계 기사</td><td class="use" data-l="업무">산업안전 동향 브리핑</td><td data-l="방법"><span class="m m3">③ RSS</span></td><td class="from" data-l="출처">안전신문 <a href="https://www.safetynews.co.kr/rss/allArticle.xml" target="_blank" rel="noopener">www.safetynews.co.kr/rss/allArticle.xml</a></td><td data-l="키"><span class="k free">없음</span></td></tr></tbody></table></div>
+</section>
+<section id="s8" class="job" data-job="IT·DX"><h2>IT·DX</h2>
+<div class="tbl"><table class="src"><colgroup><col style="width:19%"><col style="width:19%"><col style="width:11%"><col style="width:35%"><col style="width:16%"></colgroup><thead><tr><th>자료</th><th>업무에서 쓰는 곳</th><th>방법</th><th>출처</th><th>키</th></tr></thead><tbody><tr data-job="IT·DX" data-m="3" data-free="1"><td class="what" data-l="자료">보안공지·취약점 정보</td><td class="use" data-l="업무">국내 보안 권고 확인</td><td data-l="방법"><span class="m m3">③ RSS</span></td><td class="from" data-l="출처">KISA 보호나라 <a href="https://www.boho.or.kr" target="_blank" rel="noopener">www.boho.or.kr</a> RSS</td><td data-l="키"><span class="k free">없음</span></td></tr><tr data-job="IT·DX" data-m="1" data-free="1"><td class="what" data-l="자료">공개 취약점(CVE)</td><td class="use" data-l="업무">사내 사용 제품의 취약점 확인</td><td data-l="방법"><span class="m m1">① API</span></td><td class="from" data-l="출처">미국 NVD <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank" rel="noopener">services.nvd.nist.gov/rest/json/cves/2.0</a></td><td data-l="키"><span class="k free">없음</span></td></tr><tr data-job="IT·DX" data-m="2" data-free="1"><td class="what" data-l="자료">실제 악용 중인 취약점</td><td class="use" data-l="업무">긴급 패치 우선순위</td><td data-l="방법"><span class="m m2">② 파일 주소</span></td><td class="from" data-l="출처">미국 CISA KEV <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json" target="_blank" rel="noopener">www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json</a></td><td data-l="키"><span class="k free">없음</span></td></tr><tr data-job="IT·DX" data-m="3" data-free="1"><td class="what" data-l="자료">과학기술정보통신부 보도자료</td><td class="use" data-l="업무">ICT 정책·지원사업 확인</td><td data-l="방법"><span class="m m3">③ RSS</span></td><td class="from" data-l="출처">과기정통부 <a href="https://www.msit.go.kr" target="_blank" rel="noopener">www.msit.go.kr</a> 보도자료 RSS</td><td data-l="키"><span class="k free">없음</span></td></tr><tr data-job="IT·DX" data-m="3" data-free="1"><td class="what" data-l="자료">IT 기사</td><td class="use" data-l="업무">IT 동향 브리핑</td><td data-l="방법"><span class="m m3">③ RSS</span></td><td class="from" data-l="출처">전자신문 오늘의 뉴스 <a href="https://rss.etnews.com/Section901.xml" target="_blank" rel="noopener">rss.etnews.com/Section901.xml</a></td><td data-l="키"><span class="k free">없음</span></td></tr></tbody></table></div>
+</section>
+<section id="s9" class="info"><h2>키 받는 곳</h2>
+<div class="tbl"><table class="plain"><thead><tr><th>키</th><th>받는 곳</th><th>비고</th></tr></thead><tbody><tr><td data-l="키"><code>DATAGOKR_KEY</code></td><td data-l="받는 곳">공공데이터포털 <a href="https://www.data.go.kr" target="_blank" rel="noopener">www.data.go.kr</a></td><td data-l="비고">회원가입 후 자료마다 「활용신청」. 대부분 자동 승인. 키 하나로 여러 자료를 부릅니다</td></tr><tr><td data-l="키"><code>ECOS_API_KEY</code></td><td data-l="받는 곳">한국은행 ECOS <a href="https://ecos.bok.or.kr/api/" target="_blank" rel="noopener">ecos.bok.or.kr/api</a></td><td data-l="비고">없으면 sample 키로 한 번에 10행까지 받습니다</td></tr><tr><td data-l="키"><code>OPENDART_KEY</code></td><td data-l="받는 곳">OpenDART <a href="https://opendart.fss.or.kr" target="_blank" rel="noopener">opendart.fss.or.kr</a></td><td data-l="비고">개인 회원가입 후 발급</td></tr><tr><td data-l="키">KOSIS 인증키</td><td data-l="받는 곳">KOSIS 공유서비스 <a href="https://kosis.kr/openapi/" target="_blank" rel="noopener">kosis.kr/openapi</a></td><td data-l="비고">회원가입 후 발급</td></tr><tr><td data-l="키">법제처 OC</td><td data-l="받는 곳">국가법령정보 공동활용 <a href="https://open.law.go.kr" target="_blank" rel="noopener">open.law.go.kr</a></td><td data-l="비고">신청 ID. 사용할 PC의 IP 등록이 필요합니다</td></tr><tr><td data-l="키">기업마당 인증키</td><td data-l="받는 곳">기업마당 <a href="https://www.bizinfo.go.kr" target="_blank" rel="noopener">www.bizinfo.go.kr</a></td><td data-l="비고">키 없이 부르면 0건이 옵니다</td></tr></tbody></table></div>
+<p>키는 발급 직후 바로 쓰이지 않는 경우가 많습니다. 받은 다음 날 씁니다.</p>
+</section>
+<section id="s10" class="info"><h2>다루지 않는 것</h2>
+<div class="tbl"><table class="plain"><thead><tr><th>출처</th><th>이유</th></tr></thead><tbody><tr><td data-l="출처">회사 시스템(ERP·그룹웨어·사내 게시판·사내 메일)</td><td data-l="이유">이 작업실의 수집 대상이 아닙니다</td></tr><tr><td data-l="출처">유료 사이트를 여럿이 같이 쓰는 계정</td><td data-l="이유">한 사람이 로그인하면 다른 사람의 접속이 끊기고, 이용 조건에 걸립니다. 본인 전용 계정만 씁니다</td></tr><tr><td data-l="출처">언론사 유료 기사 본문</td><td data-l="이유">RSS로 받는 제목·요약·링크까지만 씁니다</td></tr><tr><td data-l="출처">정책브리핑 RSS</td><td data-l="이유">2026-07 에 서비스가 끝났습니다. 부처별 RSS 를 씁니다</td></tr><tr><td data-l="출처">한국거래소 정보데이터시스템</td><td data-l="이유">로그인 없이 자동으로 받는 것을 막고 있습니다</td></tr></tbody></table></div>
+</section>
+<p class="empty" id="empty">조건에 맞는 출처가 없습니다. 방법이나 직무를 「전체」로 바꿉니다.</p>
+</div></main>
+<footer><div class="wrap">찾아가는 AI교육서비스팀 · 특별기본 「AI를 활용한 자료수집」 배포 자료</div></footer>
+<script>
+(function(){
+  var f={job:"",m:""},free=document.getElementById("free");
+  function apply(){
+    var shown=0;
+    document.querySelectorAll("tr[data-job]").forEach(function(tr){
+      var ok=(!f.m||tr.dataset.m===f.m)&&(!free.checked||tr.dataset.free==="1")&&(!f.job||tr.dataset.job===f.job);
+      tr.classList.toggle("hide",!ok);if(ok)shown++;
+    });
+    document.querySelectorAll("section.job").forEach(function(s){
+      var any=s.querySelector("tr[data-job]:not(.hide)");s.classList.toggle("hide",!any);
+    });
+    var filtering=f.job||f.m||free.checked;
+    document.querySelectorAll("section.info").forEach(function(s){s.classList.toggle("hide",!!filtering&&s.querySelector("table.plain")&&!s.querySelector(".prompt"));});
+    document.getElementById("shown").textContent=shown;
+    document.getElementById("empty").style.display=shown?"none":"block";
+  }
+  document.querySelectorAll(".chip").forEach(function(b){
+    b.addEventListener("click",function(){
+      f[b.dataset.f]=b.dataset.v;
+      document.querySelectorAll('.chip[data-f="'+b.dataset.f+'"]').forEach(function(x){x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b);});
+      apply();
+    });
+  });
+  free.addEventListener("change",apply);
+  document.querySelectorAll(".copy").forEach(function(b){
+    b.addEventListener("click",function(){
+      var t=b.parentNode.querySelector("pre").textContent;
+      function done(){b.textContent="복사됨";b.classList.add("done");setTimeout(function(){b.textContent="복사";b.classList.remove("done");},1500);}
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done);}
+      else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");done();}catch(e){}a.remove();}
+    });
+  });
+})();
+</script>
+</body>
+</html>

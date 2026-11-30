@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./web-collecter/.env)",
+      "Edit(./web-collecter/.env)"
+    ]
+  }
+}

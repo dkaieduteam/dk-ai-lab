@@ -1,0 +1,57 @@
+{
+  "제목": "AI를 활용한 자료수집 · 교육 전 사전 점검",
+  "부제": "작업실 파일 · Claude 앱 · 로그인 · 수집 도구 · 인터넷 연결을 확인합니다",
+  "python": [
+    "09_*\\python\\python.exe"
+  ],
+  "python_명령": [],
+  "점검": [
+    "09_*\\점검.py"
+  ],
+  "항목": [
+    {
+      "key": "place",
+      "group": "작업실",
+      "name": "압축 풀기 · 폴더 위치 · 실습 파일"
+    },
+    {
+      "key": "app",
+      "group": "Claude",
+      "name": "Claude 데스크톱 앱"
+    },
+    {
+      "key": "run",
+      "group": "Claude",
+      "name": "Claude 앱 실행"
+    },
+    {
+      "key": "login",
+      "group": "Claude",
+      "name": "Claude 로그인"
+    },
+    {
+      "key": "python",
+      "group": "수집 도구",
+      "name": "Python 3.10 이상"
+    },
+    {
+      "key": "node",
+      "group": "수집 도구",
+      "name": "Node.js"
+    },
+    {
+      "key": "tools",
+      "group": "수집 도구",
+      "name": "수집 도구(web-crawler) 환경 구성"
+    },
+    {
+      "key": "net",
+      "group": "인터넷",
+      "name": "Claude · 도구 설치 주소 연결"
+    }
+  ],
+  "교안": {
+    "이름": "특별기본_AI를 활용한 자료수집",
+    "주소": "https://app.notion.com/p/41af7fbf84ee813db051d0cb5a901d1e"
+  }
+}
