@@ -4,7 +4,7 @@
 
 ## 다운로드
 
-[ai-collect-workroom.zip 받기 (v2)](https://github.com/dkaieduteam/dk-ai-lab/releases/download/ai-collect-v2/ai-collect-workroom.zip)
+[ai-collect-workroom.zip 받기 (v3)](https://github.com/dkaieduteam/dk-ai-lab/releases/download/ai-collect-v3/ai-collect-workroom.zip)
 
 ## 받은 뒤 할 일
 
@@ -23,7 +23,7 @@ Claude 데스크톱 앱의 Code 탭에서 진행합니다. 앱이 없으면 http
 |---|---|
 | `시작하기.md` | 처음 열 것. 폴더 위치 · 점검 · 실습 순서 · 막힐 때 할 일 |
 | `CLAUDE.md` | 작업실 지침. AI가 자료를 모을 때 지키는 규칙과 맨 끝 "내 규칙" |
-| `web-collecter/` | 수집 도구. 받은 자료는 `수집된자료/`의 엑셀과 수집DB에 쌓입니다. 인증키는 `.env`에 메모장으로 직접 넣습니다. 처음에는 `.env.example`을 복사해 이름을 `.env`로 바꿔 씁니다(인증키 없이도 실습은 됩니다) |
+| `web-collecter/` | 수집 도구. 받은 자료는 `수집된자료/`의 엑셀과 수집DB에 쌓입니다. 인증키는 `.env`에 메모장으로 직접 넣습니다. `.env`는 키 이름만 있고 값이 빈 상태로 들어 있습니다(인증키 없이도 실습은 됩니다). 없으면 `.env.example`을 복사해 이름을 `.env`로 바꿔 씁니다 |
 | `web-collecter/scheduled/` | 매주 자동 수집 코드. 작업 스케줄러에 `AICollect_`로 시작하는 이름으로 걸립니다 |
 | `브리핑/` | 쌓인 자료로 만드는 주간 대시보드 틀과 예시 |
 | `작업기록/` | 한 일을 날짜별로 남기는 곳 · 실습 프롬프트 모음 |
@@ -36,5 +36,6 @@ Claude 데스크톱 앱의 Code 탭에서 진행합니다. 앱이 없으면 http
 
 | 버전 | 날짜 | 바뀐 점 |
 |---|---|---|
+| v3 | 2026-11-30 | 값이 빈 `web-collecter/.env` 포함 |
 | v2 | 2026-11-30 | 설치 창이 실패 원인까지 `09_사전 점검 (열지 않아도 됨)/설치기록/`에 남김 · 사전 점검 창 검은 창 안 뜨게 |
 | v1 | 2026-11-30 | 처음 게시 (대체 파일 제외) |
