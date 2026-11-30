@@ -4,7 +4,7 @@
 
 ## 다운로드
 
-[ai-collect-workroom.zip 받기 (v1)](https://github.com/dkaieduteam/dk-ai-lab/releases/download/ai-collect-v1/ai-collect-workroom.zip)
+[ai-collect-workroom.zip 받기 (v2)](https://github.com/dkaieduteam/dk-ai-lab/releases/download/ai-collect-v2/ai-collect-workroom.zip)
 
 ## 받은 뒤 할 일
 
@@ -36,4 +36,5 @@ Claude 데스크톱 앱의 Code 탭에서 진행합니다. 앱이 없으면 http
 
 | 버전 | 날짜 | 바뀐 점 |
 |---|---|---|
+| v2 | 2026-11-30 | 설치 창이 실패 원인까지 `09_사전 점검 (열지 않아도 됨)/설치기록/`에 남김 · 사전 점검 창 검은 창 안 뜨게 |
 | v1 | 2026-11-30 | 처음 게시 (대체 파일 제외) |

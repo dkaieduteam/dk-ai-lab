@@ -204,9 +204,10 @@ function Start-Check {
         foreach ($k in @($rows.Keys)) { Set-Row $k 'skip' '' }
         $log.ForeColor = $red
         $log.Text = '점검 프로그램을 찾지 못했습니다. 처음 받은 zip 파일을 마우스 오른쪽 → "압축 풀기"로 다시 푼 뒤 실행하세요'
+        Write-CheckLog 1 $log.Text
         Update-Summary; $script:checkCount++; return
     }
-    $script:busy = $true; $log.ForeColor = $ink
+    $script:busy = $true; $script:resultPath = $null; $log.ForeColor = $ink
     $t2.Text = ('점검 중… {0}' -f [string]$cfg.부제)
     $script:outFile = Join-Path $env:TEMP ('aiedu_ready_{0}_{1}.txt' -f $PID, $script:checkCount)
     $script:readPos = 0
@@ -244,6 +245,19 @@ function Use-Lines([string[]]$ls) {
         if ($m.link) { Set-Link ([string]$m.key) $m.link }
     }
 }
+# 점검 기록: 오류 출력·종료 코드를 결과 파일 끝에 붙인다. 결과 파일이 없으면 새로 만든다 → "결과 파일 열기"로 볼 수 있게
+function Write-CheckLog([object]$code, [string]$err) {
+    $err = ([string]$err).Trim()
+    if (($code -eq 0) -and -not $err -and $script:resultPath) { return }
+    if (-not $script:resultPath) { $script:resultPath = Join-Path $root '사전 점검 결과.txt' }
+    if ($err.Length -gt 4000) { $err = $err.Substring($err.Length - 4000) }
+    $lines = @('', ('[점검 기록] {0} · 종료 코드 {1}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $code))
+    if ($err) { $lines += $err } else { $lines += '(오류 출력 없음)' }
+    try {
+        $enc = New-Object Text.UTF8Encoding($true)
+        [IO.File]::AppendAllText($script:resultPath, (($lines -join "`r`n") + "`r`n"), $enc)
+    } catch { }
+}
 function Complete-Check {
     Use-Lines (Read-NewLines)
     try { $script:proc.WaitForExit() } catch { }
@@ -252,9 +266,10 @@ function Complete-Check {
     $none = -not @($rows.Keys | Where-Object { $rows[$_].Status -ne 'wait' })   # 한 줄도 오지 않음 = 점검이 처음부터 멈춤
     $why = if ($none) { '점검이 멈춰 확인하지 못했습니다' } else { '앞 항목을 먼저 해결하면 점검합니다' }
     foreach ($k in @($rows.Keys)) { if ($rows[$k].Status -eq 'wait') { Set-Row $k 'skip' $why } }
+    $err = ''
+    if (Test-Path ($script:outFile + '.err')) { $err = [string](Get-Content ($script:outFile + '.err') -Raw -Encoding UTF8) }
+    Write-CheckLog $code $err
     if (-not $log.Text) {
-        $err = ''
-        if (Test-Path ($script:outFile + '.err')) { $err = (Get-Content ($script:outFile + '.err') -Raw -Encoding UTF8) }
         $log.ForeColor = $red
         $msg = ('점검이 끝까지 돌지 못했습니다 (종료 코드 {0}). {1}' -f $code, ([string]$err -replace '\s+', ' ').Trim())
         $log.Text = $msg.Substring(0, [Math]::Min(300, $msg.Length))
