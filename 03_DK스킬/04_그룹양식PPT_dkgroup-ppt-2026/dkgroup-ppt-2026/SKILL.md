@@ -41,6 +41,7 @@ python <스킬>/scripts/install_fonts.py
 ```
 
 본고딕 3종이 없으면 현재 사용자 글꼴로 설치한다(관리자 권한 불필요). 설치했다면 PowerPoint를 다시 열어야 보인다고 알린다.
+이 skill에는 글꼴 파일이 들어 있지 않다. 스크립트가 원본을 찾지 못했다고 하면 PPT는 그대로 만들고, 결과를 줄 때 "PPT를 열 PC에 본고딕이 없으면 글꼴 zip(https://github.com/dkaieduteam/dk-ai-lab/releases/download/dkgroup-ppt-2026-fonts-v1/source-han-sans-k-fonts.zip)을 받아 `.otf` 3개를 더블클릭 → 「설치」 한다"고 안내한다.
 `python-pptx`가 없으면 `pip install python-pptx`.
 
 ### 2. 내용을 장표 단위로 나눈다

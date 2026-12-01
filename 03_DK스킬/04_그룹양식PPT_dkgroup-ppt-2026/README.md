@@ -7,7 +7,7 @@
 
 ## 다운로드
 
-[dkgroup-ppt-2026-skill.zip 받기 (v1)](https://github.com/dkaieduteam/dk-ai-lab/releases/download/dkgroup-ppt-2026-v1/dkgroup-ppt-2026-skill.zip)
+[dkgroup-ppt-2026-skill.zip 받기 (v2)](https://github.com/dkaieduteam/dk-ai-lab/releases/download/dkgroup-ppt-2026-v2/dkgroup-ppt-2026-skill.zip)
 
 ## 설치 방법
 
@@ -17,7 +17,15 @@
 
 skill 메뉴 위치는 서비스마다 다르고 자주 바뀝니다. 찾기 어려우면 쓰는 AI에게 「skill zip 파일 설치하는 방법 알려 줘」라고 물어보면 됩니다.
 
-zip에 본고딕 글꼴 3종이 들어 있어 크기가 약 45MB입니다. 서비스의 업로드 크기 제한에 걸리면, 압축을 풀어 `assets/fonts` 폴더의 글꼴 파일을 빼고 `dkgroup-ppt-2026` 폴더를 다시 zip으로 묶어 올립니다. 이때 PPT를 열 PC에 본고딕이 설치되어 있어야 글자가 양식대로 보입니다.
+## 글꼴 설치 (PC에 본고딕이 없을 때)
+
+만든 PPT는 본고딕(Source Han Sans K) Normal · Medium · Bold로 짜여 있습니다. PPT를 열 PC에 이 글꼴이 없으면 다른 글꼴로 바뀌어 줄바꿈과 크기가 양식과 달라 보입니다. 글꼴은 skill zip에 넣지 않고 따로 받습니다.
+
+[본고딕 글꼴 zip 받기](https://github.com/dkaieduteam/dk-ai-lab/releases/download/dkgroup-ppt-2026-fonts-v1/source-han-sans-k-fonts.zip)
+
+1. 위 링크로 글꼴 zip을 받아 압축을 풉니다.
+2. `본고딕_글꼴` 폴더의 `.otf` 파일을 더블클릭하고, 열린 창에서 「설치」를 누릅니다. 파일 3개 모두 같은 방법으로 설치합니다.
+3. PowerPoint가 열려 있었다면 닫았다가 다시 엽니다.
 
 ## 준비
 
@@ -27,7 +35,7 @@ zip에 본고딕 글꼴 3종이 들어 있어 크기가 약 45MB입니다. 서�
 ## 사용법
 
 1. 새 채팅에 PPT로 만들 자료(PDF · 문서 · 엑셀 · 메모)를 올립니다.
-2. 「동국시스템즈 양식으로 이 자료를 보고 PPT로 만들어 줘」처럼 사명을 넣어 요청합니다. AI가 `dkgroup-ppt-2026` skill을 불러 작업합니다.
+2. 「동국제강그룹 양식으로 이 자료를 보고 PPT로 만들어 줘」처럼 사명을 넣어 요청합니다. AI가 `dkgroup-ppt-2026` skill을 불러 작업합니다.
 3. AI가 표지 · 목차 · 내지를 만들고, 글 넘침 · 색 · 글자 크기를 스스로 점검합니다.
 4. 만든 PPT 파일을 내려받아 PowerPoint에서 열어 확인합니다.
 
@@ -35,10 +43,11 @@ zip에 본고딕 글꼴 3종이 들어 있어 크기가 약 45MB입니다. 서�
 
 ## 글꼴 라이선스
 
-`assets/fonts`의 본고딕(Source Han Sans K)은 Adobe가 SIL Open Font License 1.1로 공개한 글꼴입니다. 라이선스 전문은 같은 폴더의 `LICENSE.txt`에 있습니다.
+본고딕(Source Han Sans K)은 Adobe가 SIL Open Font License 1.1로 공개한 글꼴입니다. 라이선스 전문은 글꼴 zip 안의 `LICENSE.txt`에 있습니다.
 
 ## 버전 기록
 
 | 버전 | 날짜 | 바뀐 점 |
 |---|---|---|
+| v2 | 2026-12-01 | 본고딕 글꼴을 skill zip에서 빼고 글꼴 zip으로 따로 올림(skill zip 약 45MB → 약 4MB). 사용법 요청 예시를 동국제강그룹 양식으로 바꿈 |
 | v1 | 2026-12-01 | 처음 게시 |
