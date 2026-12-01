@@ -56,6 +56,7 @@ DK스킬 zip은 압축을 풀지 않고, 쓰고 있는 AI 서비스(ChatGPT, Cla
 | DK스킬 | [출장복명 (trip-report)](03_DK스킬/01_출장복명_trip-report) | 재경실 워크샵 (품의서·출장복명) | v2 (2026-11-23) |
 | DK스킬 | [인쇄물 제작 (print-design)](03_DK스킬/02_인쇄물제작_print-design) | 바로쓰는 HTML공지 스킬 만들기 (수강생 질문에서 파생) | v2 (2026-11-23) |
 | DK스킬 | [IRIS 공지 HTML (iris-notice-html)](03_DK스킬/03_IRIS공지HTML_iris-notice-html) | 바로쓰는 HTML공지 스킬 만들기 | v2 (2026-11-23) |
+| DK스킬 | [그룹 양식 PPT (dkgroup-ppt-2026)](03_DK스킬/04_그룹양식PPT_dkgroup-ppt-2026) | 특별기본 · 회사 양식 PPT 보고서 만들기 | v1 (2026-12-01) |
 | 사외스킬 | [스킬 보안 점검 (SkillSpector)](04_사외스킬/01_스킬보안점검_SkillSpector) ※ NVIDIA 제작·공개 | — (skill 설치 전 점검용 추천) | 원본 주소에서 설치 |
 | 사외스킬 | [프론트엔드 디자인 (frontend-design)](04_사외스킬/02_프론트엔드디자인_frontend-design) ※ Anthropic 제작·공개 | 바로쓰는 HTML공지 스킬 만들기 | 원본 주소에서 설치 |
 | 사외스킬 | [한국어 윤문 (slop-rewrite)](04_사외스킬/03_한국어윤문_slop-rewrite) ※ Byungjun Jang 제작·공개 | — (팀 문서 윤문에 사용) | 원본 주소에서 설치 |
