@@ -1,0 +1,56 @@
+00_사전 점검.bat
+01_템플릿/1) PPT기본양식 Revision_동국제강그룹(가로형).pptx
+01_템플릿/2) PPT기본양식 Revision_동국홀딩스(가로형).pptx
+01_템플릿/3) PPT기본양식 Revision_동국제강(가로형).pptx
+01_템플릿/4) PPT기본양식 Revision_동국씨엠(가로형).pptx
+01_템플릿/5) PPT기본양식 Revision_아주스틸(가로형).pptx
+01_템플릿/6) PPT기본양식 Revision_인터지스(가로형).pptx
+01_템플릿/7) PPT기본양식 Revision_동국시스템즈(가로형).pptx
+01_템플릿/8) PPT기본양식 Revision_페럼인프라(가로형).pptx
+09_사전 점검 (열지 않아도 됨)/Install-Font.cmd
+09_사전 점검 (열지 않아도 됨)/Install-Font.ps1
+09_사전 점검 (열지 않아도 됨)/Install-Tools.cmd
+09_사전 점검 (열지 않아도 됨)/Install-Tools.ps1
+09_사전 점검 (열지 않아도 됨)/python/_asyncio.pyd
+09_사전 점검 (열지 않아도 됨)/python/_bz2.pyd
+09_사전 점검 (열지 않아도 됨)/python/_ctypes.pyd
+09_사전 점검 (열지 않아도 됨)/python/_decimal.pyd
+09_사전 점검 (열지 않아도 됨)/python/_elementtree.pyd
+09_사전 점검 (열지 않아도 됨)/python/_hashlib.pyd
+09_사전 점검 (열지 않아도 됨)/python/_lzma.pyd
+09_사전 점검 (열지 않아도 됨)/python/_multiprocessing.pyd
+09_사전 점검 (열지 않아도 됨)/python/_overlapped.pyd
+09_사전 점검 (열지 않아도 됨)/python/_queue.pyd
+09_사전 점검 (열지 않아도 됨)/python/_socket.pyd
+09_사전 점검 (열지 않아도 됨)/python/_sqlite3.pyd
+09_사전 점검 (열지 않아도 됨)/python/_ssl.pyd
+09_사전 점검 (열지 않아도 됨)/python/_uuid.pyd
+09_사전 점검 (열지 않아도 됨)/python/_wmi.pyd
+09_사전 점검 (열지 않아도 됨)/python/_zoneinfo.pyd
+09_사전 점검 (열지 않아도 됨)/python/libcrypto-3.dll
+09_사전 점검 (열지 않아도 됨)/python/libffi-8.dll
+09_사전 점검 (열지 않아도 됨)/python/libssl-3.dll
+09_사전 점검 (열지 않아도 됨)/python/LICENSE.txt
+09_사전 점검 (열지 않아도 됨)/python/pyexpat.pyd
+09_사전 점검 (열지 않아도 됨)/python/python.cat
+09_사전 점검 (열지 않아도 됨)/python/python.exe
+09_사전 점검 (열지 않아도 됨)/python/python3.dll
+09_사전 점검 (열지 않아도 됨)/python/python313._pth
+09_사전 점검 (열지 않아도 됨)/python/python313.dll
+09_사전 점검 (열지 않아도 됨)/python/python313.zip
+09_사전 점검 (열지 않아도 됨)/python/pythonw.exe
+09_사전 점검 (열지 않아도 됨)/python/select.pyd
+09_사전 점검 (열지 않아도 됨)/python/sqlite3.dll
+09_사전 점검 (열지 않아도 됨)/python/unicodedata.pyd
+09_사전 점검 (열지 않아도 됨)/python/vcruntime140.dll
+09_사전 점검 (열지 않아도 됨)/python/vcruntime140_1.dll
+09_사전 점검 (열지 않아도 됨)/python/winsound.pyd
+09_사전 점검 (열지 않아도 됨)/python/zlib1.dll
+09_사전 점검 (열지 않아도 됨)/Ready-Check.ps1
+09_사전 점검 (열지 않아도 됨)/공통점검.py
+09_사전 점검 (열지 않아도 됨)/글꼴/SourceHanSansK-Bold.otf
+09_사전 점검 (열지 않아도 됨)/글꼴/SourceHanSansK-Medium.otf
+09_사전 점검 (열지 않아도 됨)/글꼴/SourceHanSansK-Normal.otf
+09_사전 점검 (열지 않아도 됨)/점검.py
+09_사전 점검 (열지 않아도 됨)/준비점검_설정.json
+CLAUDE.md

@@ -1,0 +1,70 @@
+{
+  "제목": "회사 양식 PPT 보고서 만들기 · 교육 전 사전 점검",
+  "부제": "실습 폴더 · Claude 앱 · PowerPoint · Python · 브라우저 · 인터넷 연결을 확인합니다",
+  "python": [
+    "09_*\\python\\python.exe"
+  ],
+  "python_명령": [
+    "py",
+    "python"
+  ],
+  "점검": [
+    "09_*\\점검.py"
+  ],
+  "항목": [
+    {
+      "key": "place",
+      "group": "실습 폴더",
+      "name": "압축 풀기 · 폴더 위치 · 회사 양식 파일"
+    },
+    {
+      "key": "app",
+      "group": "Claude",
+      "name": "Claude 데스크톱 앱"
+    },
+    {
+      "key": "run",
+      "group": "Claude",
+      "name": "Claude 앱 실행"
+    },
+    {
+      "key": "login",
+      "group": "Claude",
+      "name": "Claude 로그인"
+    },
+    {
+      "key": "ppt",
+      "group": "PowerPoint",
+      "name": "PowerPoint"
+    },
+    {
+      "key": "font",
+      "group": "PowerPoint",
+      "name": "본고딕 글꼴(회사 양식 글꼴)"
+    },
+    {
+      "key": "python",
+      "group": "Python",
+      "name": "Python 3.10 이상"
+    },
+    {
+      "key": "lib",
+      "group": "Python",
+      "name": "PPT 실습 부품(python-pptx · openpyxl)"
+    },
+    {
+      "key": "browser",
+      "group": "브라우저",
+      "name": "크롬 또는 엣지"
+    },
+    {
+      "key": "net",
+      "group": "인터넷",
+      "name": "Claude · Gemini 노트북 · skill 저장소 연결"
+    }
+  ],
+  "교안": {
+    "이름": "특별기본_회사 양식 PPT 보고서 만들기",
+    "주소": "https://dk-aiedu.notion.site/3f3f7fbf84ee81eda1f7f777b4217ae0"
+  }
+}
