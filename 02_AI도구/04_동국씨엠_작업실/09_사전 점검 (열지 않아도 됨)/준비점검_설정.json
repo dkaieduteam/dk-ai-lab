@@ -1,0 +1,86 @@
+{
+  "제목": "동국씨엠 AI 활용교육 · 교육 전 사전 점검",
+  "부제": "실습 폴더 · 실습 프로그램 · Claude 앱 · 글꼴 · 인터넷 연결을 확인합니다",
+  "python": [
+    "09_*\\python\\python.exe"
+  ],
+  "python_명령": [
+    "py",
+    "python"
+  ],
+  "점검": [
+    "09_*\\점검.py"
+  ],
+  "항목": [
+    {
+      "key": "place",
+      "group": "실습 폴더",
+      "name": "압축 풀기 · 폴더 위치 · 실습 파일"
+    },
+    {
+      "key": "program",
+      "group": "실습 폴더",
+      "name": "실습 프로그램 실행"
+    },
+    {
+      "key": "skill",
+      "group": "실습 폴더",
+      "name": "회사 양식 PPT skill · 동국씨엠 양식"
+    },
+    {
+      "key": "old",
+      "group": "실습 폴더",
+      "name": "같은 이름의 예전 skill"
+    },
+    {
+      "key": "app",
+      "group": "Claude",
+      "name": "Claude 데스크톱 앱"
+    },
+    {
+      "key": "run",
+      "group": "Claude",
+      "name": "Claude 앱 실행"
+    },
+    {
+      "key": "login",
+      "group": "Claude",
+      "name": "Claude 로그인"
+    },
+    {
+      "key": "font",
+      "group": "PowerPoint",
+      "name": "본고딕 글꼴 3종(Normal · Medium · Bold)"
+    },
+    {
+      "key": "ppt",
+      "group": "PowerPoint",
+      "name": "PowerPoint"
+    },
+    {
+      "key": "net",
+      "group": "인터넷",
+      "name": "Claude · Gemini Notebook 접속"
+    }
+  ],
+  "링크": [
+    {
+      "key": "guide",
+      "구분": "노션 교안",
+      "이름": "교안 페이지 열기",
+      "주소": ""
+    },
+    {
+      "key": "app",
+      "구분": "Claude 앱",
+      "이름": "Claude 앱 내려받기",
+      "주소": "https://claude.com/download"
+    },
+    {
+      "key": "notebook",
+      "구분": "Gemini Notebook",
+      "이름": "Gemini Notebook 열기",
+      "주소": "https://notebooklm.google.com/"
+    }
+  ]
+}

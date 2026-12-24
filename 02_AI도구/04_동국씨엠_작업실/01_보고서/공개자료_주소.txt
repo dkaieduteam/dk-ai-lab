@@ -1,0 +1,12 @@
+﻿Gemini Notebook에 넣을 공개 자료 (주소를 한 줄씩 복사)
+
+1. 한국은행 보고서 요약 (KDI 경제교육·정보센터) : 업무용 생성형 AI 활용률과 업무 시간 절감
+https://eiec.kdi.re.kr/policy/domesticView.do?ac=0000208191
+
+2. 대한상공회의소 조사 기사 (파이낸셜뉴스, 2026-06-10) : 회사 지원과 AI 활용의 관계
+https://www.fnnews.com/news/202606101622012921
+
+3. 대한상공회의소 제조기업 504곳 조사 기사 (뉴시스, 2025-11-18) : AI 인력과 직원 교육
+https://mobile.newsis.com/view/NISX20251118_0003406965
+
+함께 넣을 파일 : 업무메모.txt
